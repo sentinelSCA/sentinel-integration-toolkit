@@ -6,7 +6,7 @@ Reference components for independently verifying signed authorization decisions 
 
 ## Status
 
-Version 0.1.0 is a private, unreleased candidate developed by Sentinel SCA LTD. The tested integration uses a specific Sentinel production authorization profile and fixed read-only BoxLite health workload. Apache-2.0 is approved for this toolkit candidate; public distribution is not yet authorized.
+Version 0.1.0 is the initial toolkit version developed by Sentinel SCA LTD. The tested integration uses a specific Sentinel production authorization profile and fixed read-only BoxLite health workload. The toolkit is licensed under Apache-2.0.
 
 ## Runtime independence
 
@@ -35,7 +35,7 @@ python -m pip install -e .
 python examples/local_authority_demo.py
 ```
 
-The hardened pre-license candidate passed clean wheel and source installs with hash-locked dependencies on CPython 3.12 Linux x86-64. The commands above are convenience development commands, not hash-locked installs. See `ci/README.md` for the locked procedure. The demo generates an ephemeral synthetic signing key and temporary database. It does not contact the network or execute an actual workload.
+The hardened implementation passed clean wheel and source installs with hash-locked dependencies on CPython 3.12 Linux x86-64, including the licensed packaging baseline in hosted CI. The commands above are convenience development commands, not hash-locked installs. See `ci/README.md` for the locked procedure. The demo generates an ephemeral synthetic signing key and temporary database. It does not contact the network or execute an actual workload.
 
 Run the development suite:
 
@@ -57,4 +57,4 @@ Only execution paths explicitly using the guard are controlled. Distributed repl
 - [Trust boundary](docs/TRUST_BOUNDARY.md)
 - [Qualification record](docs/QUALIFICATION.md)
 
-The toolkit is separate from the proprietary Sentinel authorization service. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md). Publication remains subject to separate approval.
+The toolkit is separate from the proprietary Sentinel authorization service. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md). The proprietary Sentinel authorization service is not included in this toolkit license.

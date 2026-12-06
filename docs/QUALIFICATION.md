@@ -1,6 +1,6 @@
 # Qualification Record
 
-Private unreleased candidate v0.1.0. Historical engineering and production checkpoint: December 5, 2026. The table below describes that original implementation, not the hardened release candidate.
+Version 0.1.0 qualification history. Historical engineering and production checkpoint: December 5, 2026. The table below describes that original implementation, not the hardened release candidate.
 
 | Component | Passed | Expected |
 |---|---:|---:|
@@ -31,8 +31,12 @@ Separate replay databases do not share consumption state. Historical database re
 
 ## Hardened candidate (December 5–6, 2026)
 
-R1 added eight supervisor tests (178 total), R2 added eight origin tests (186 total), and R3 added five lifecycle tests (191 total). R4 qualified ten exact dependency wheels and four hash locks on CPython 3.12 Linux x86-64. Fresh OSV queries for those ten versions returned no active matches at that time. This does not cover all native or OS vulnerabilities. R5A passed the 191-test suite in three installed environments (573 executions), with four offline example checks in each. Hosted CI was not executed.
+R1 added eight supervisor tests (178 total), R2 added eight origin tests (186 total), and R3 added five lifecycle tests (191 total). R4 qualified ten exact dependency wheels and four hash locks on CPython 3.12 Linux x86-64. Fresh OSV queries for those ten versions returned no active matches at that time. This does not cover all native or OS vulnerabilities. R5A passed the 191-test suite in three installed environments (573 executions), with four offline example checks in each. Hosted CI was not executed during R5A.
 
 R5B on December 6 qualified one actual BoxLite fixed health workload under synthetic ephemeral Ed25519 authority: DENY blocked, ALLOW returned HTTP 200, valid replay blocked, persistent replay blocked. One consumed authorization and database integrity were reported; no automatic retries or production authorization requests. Runtime factory calls were not independently instrumented. This is not hardened production qualification. The historical intermittent BoxLite storage initialization failure remains unresolved.
 
-Apache-2.0 is approved for the toolkit candidate. The licensing and documentation changes require archive and installation requalification; no publication is authorized.
+## Licensed packaging baseline (December 6, 2026)
+
+The licensed baseline passed 191 unique tests in three fresh installed environments (573 executions), 12 offline example checks, and archive and installed license verification, both locally and in GitHub Actions run 47640770296 (attempt 1, commit `2938e3a446c02c803c066fc6dbc4e21f26d8be9b`). Hosted CI downloaded and verified ten locked dependency wheels. Hosted CI did not execute a real microVM. All 20 runtime modules in the licensed baseline matched those in the retained successful R5B installation. The baseline evidence applies to that commit; consult the CI result for any later source revision.
+
+These are internal qualification results, not an independent audit or a guarantee of runtime availability. The toolkit is licensed under Apache-2.0; the proprietary authorization service is separate.
