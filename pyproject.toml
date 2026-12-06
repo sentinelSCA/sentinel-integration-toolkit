@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-integration-toolkit"
+version = "0.1.0"
+description = "Independent execution authorization integration toolkit"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "cryptography>=42,<52"
+]
+
+[project.optional-dependencies]
+boxlite = ["boxlite==0.16.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
